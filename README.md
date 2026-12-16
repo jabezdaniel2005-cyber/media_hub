@@ -1,35 +1,39 @@
-# ✦ MindCraft
+# 🎬 MediaHub
 
-**MindCraft** is a hybrid Online/Offline multimodal AI desktop assistant built with **PyQt6**. It combines fast cloud intelligence via **Google Gemini** with a zero-download local pipeline powered by **Ollama (`llama3.2:3b`)**, native Windows WinRT OCR, and a self-updating long-term memory system.
+**MediaHub** is a modern dark-mode desktop media streaming and offline vault application built with **CustomTkinter**, **Playwright**, **mpv**, and **FFmpeg**. It integrates with the **TMDB API** for catalog discovery, sniffs direct HLS/MP4 streams from configurable embed servers and Stremio addons, supports seamless multi-episode playlist playback, and features a resumable multi-threaded offline downloader.
 
 ---
 
 ## ✨ Key Features
 
-* **Dual-Mode Brain (Online & Offline):**
-  * **Online Mode:** Connects to Google Gemini models (`gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-3.6-flash`) for multimodal vision, PDF/document understanding, and image generation (`gemini-nano-banana-2.1`, `gemini-3.1-flash-image`).
-  * **Offline Mode:** Runs 100% locally via Ollama (`llama3.2:3b`) with automatic fallback if no API key or internet connection is available.
-* **Zero-Download Offline Vision & Document Pipeline:**
-  * Uses **Windows 10/11 native WinRT OCR** via PowerShell to extract text from screenshots and images with zero extra model downloads.
-  * Extracts image metadata (resolution, orientation, brightness, dominant hex colors, EXIF tags) via **Pillow** so the local text model understands visual context.
-  * Parses `.pdf`, `.docx`, and code/text files directly into context.
-* **Self-Updating Long-Term Memory (`memory.py`):**
-  * Automatically extracts and persists user facts, preferences, and custom rules into `core_memory.json` using inline memory tags (`[USER_NAME]`, `[AI_NAME]`, `[PREF]`, `[MEM]`, `[FORGET]`).
-  * Includes a built-in live JSON memory editor inside **Settings → Memory**.
-* **Multimodal Chat Interface (`main - Copy.py`):**
-  * Dark-mode PyQt6 interface with persistent chat history (`chats.json`), chat renaming/deletion, and session restoration (`last_state.json`).
-  * `+` attachment menu supporting file uploads, folder selection, clipboard screenshot pasting, and quick tool modes (**Create image**, **Canvas**).
+* **TMDB Catalog & Personalized Discovery (`ui_browse.py`):**
+  * Browse **Trends**, **Movies**, and **TV** shows with poster grids, ratings, and synopsis views.
+  * Filter by **Genre** or curated **Vibes** (*Bittersweet & Melancholic*, *Dark & Rule-Bound*, *Mind-Bending Sci-Fi*, *Cozy & Slice of Life*, *High-Stakes Survival*).
+  * **Taste Profile Engine:** Learns from your watch and download history (`user_profile.json`) to generate a personalized *"Picked For You"* row.
+* **Headless Stream Sniffing & `mpv` IPC Playback (`stream_engine.py`):**
+  * Uses **Playwright** (with Brave/Edge/Chromium fallback and custom `Referer`/`Origin` headers) to capture direct `.m3u8` and `.mp4` streams.
+  * Launches **mpv** with an IPC pipe to track exact playback timestamps (`watch_history.json`) for one-click **Resume** support.
+  * **Auto-Play Season Playlist Server:** Spins up a local `ThreadingHTTPServer` serving a dynamic `.m3u` playlist that resolves subsequent TV episodes on the fly as you watch.
+  * **Stremio Addon Support (`stremio_client.py`):** Queries configured Stremio manifest URLs concurrently for direct HTTP/HLS streams.
+* **Resumable Multi-Threaded Offline Vault (`download_manager.py`):**
+  * Downloads movies or batch TV episode selections (single, comma-separated, or ranges like `1-5`) into `offline_vault/`.
+  * Splits HLS `.m3u8` playlists into individual `.ts` chunks with automatic retry/buffering recovery, then remuxes or transcodes via **FFmpeg** (`Best (Original)`, `720p`, `480p`).
+  * Groups downloaded episodes into show folders with cached TMDB metadata and live-appends newly finished episodes to active `mpv` playlists.
 
 ---
 
 ## 🗂️ Project Structure
 
 ```text
-MindCraft/
-├── main - Copy.py      # Main PyQt6 desktop application, UI, chat manager, and multimodal bubbles
-├── brain.py            # Gemini API integration, image generation, Windows OCR, and Ollama pipeline
-├── memory.py           # Self-updating long-term memory engine and persona prompt builder
-├── main.py             # Early Part 1 prototype build
-├── core_memory.json    # Persistent user facts, AI persona name, and rules
-├── settings.json       # App configuration (theme, API key, active tools)
-└── chats.json          # Saved conversation history and attachment references
+media_hub/
+├── media_hub.py          # Application entry point
+├── app.py                # Main CustomTkinter window, navigation bar, and state orchestration
+├── ui_browse.py          # TMDB catalog grid, search, vibe filters, and title detail views
+├── ui_downloads_me.py    # Downloads queue UI, Offline Vault library, Watch History, and Settings
+├── stream_engine.py      # Playwright stream sniffer, mpv IPC tracker, and local .m3u playlist server
+├── download_manager.py   # Concurrent HLS/MP4 downloader with chunk recovery and FFmpeg encoding
+├── stremio_client.py     # Concurrent Stremio addon manifest and stream resolver
+├── config_manager.py     # Configuration, TMDB client, watch history, and taste profile persistence
+├── icon_factory.py       # Procedural high-DPI PNG icon generator using Pillow
+├── media_hub first.py    # Initial single-file prototype build
+└── servers.json          # Configurable TMDB key, mpv/ffmpeg paths, and embed server templates
