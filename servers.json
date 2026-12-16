@@ -1,0 +1,73 @@
+{
+  "tmdb_api_key": "32891e8a3644684310fe5c052ddc4954",
+  "mpv_path": "C:\\Program Files\\MPV Player\\mpv.exe",
+  "ffmpeg_path": "C:\\Users\\Daniel Jabez Enage\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.1-full_build\\bin\\ffmpeg.exe",
+  "servers": [
+    {
+      "name": "Server 1st (VidFast Pro via Soap2day)",
+      "movie_url": "https://vidfast.pro/movie/{id}",
+      "tv_url": "https://vidfast.pro/tv/{id}/{season}/{episode}",
+      "referer": "https://ww25.soap2day.day/"
+    },
+    {
+      "name": "Server 1b (VidFast VC via Soap2day)",
+      "movie_url": "https://vidfast.vc/movie/{id}?autoplay=true",
+      "tv_url": "https://vidfast.vc/tv/{id}/{season}/{episode}?autoplay=true",
+      "referer": "https://ww25.soap2day.day/"
+    },
+    {
+      "name": "Server 1 (VidLink Pro)",
+      "movie_url": "https://vidlink.pro/movie/{id}",
+      "tv_url": "https://vidlink.pro/tv/{id}/{season}/{episode}",
+      "referer": "https://vidlink.pro/"
+    },
+    {
+      "name": "Server 2 (Videasy)",
+      "movie_url": "https://player.videasy.net/movie/{id}",
+      "tv_url": "https://player.videasy.net/tv/{id}/{season}/{episode}",
+      "referer": "https://player.videasy.net/"
+    },
+    {
+      "name": "Server 3 (VidKing)",
+      "movie_url": "https://www.vidking.net/embed/movie/{id}",
+      "tv_url": "https://www.vidking.net/embed/tv/{id}/{season}/{episode}",
+      "referer": "https://www.vidking.net/"
+    },
+    {
+      "name": "Server 4 (VidFast Pro)",
+      "movie_url": "https://vidfast.pro/movie/{id}",
+      "tv_url": "https://vidfast.pro/tv/{id}/{season}/{episode}",
+      "referer": "https://vidfast.pro/"
+    },
+    {
+      "name": "Server 5 (VidSrc ME)",
+      "movie_url": "https://vidsrcme.ru/embed/movie/{id}",
+      "tv_url": "https://vidsrcme.ru/embed/tv/{id}/{season}/{episode}",
+      "referer": "https://vidsrcme.ru/"
+    },
+    {
+      "name": "Server 6 (AutoEmbed)",
+      "movie_url": "https://autoembed.me/movie/tmdb/{id}",
+      "tv_url": "https://autoembed.me/tv/tmdb/{id}-{season}-{episode}",
+      "referer": "https://autoembed.me/"
+    },
+    {
+      "name": "Server 7 (2Embed)",
+      "movie_url": "https://www.2embed.cc/embed/{id}",
+      "tv_url": "https://www.2embed.cc/embedtv/{id}?s={season}&e={episode}",
+      "referer": "https://www.2embed.cc/"
+    },
+    {
+      "name": "Server 8 (Mapple)",
+      "movie_url": "https://mapple.uk/watch/movie/{id}",
+      "tv_url": "https://mapple.uk/watch/tv/{id}-{season}-{episode}",
+      "referer": "https://mapple.uk/"
+    },
+    {
+      "name": "Server 9 (CineSrc)",
+      "movie_url": "https://cinesrc.st/embed/movie/{id}",
+      "tv_url": "https://cinesrc.st/embed/tv/{id}?s={season}&e={episode}",
+      "referer": "https://cinesrc.st/"
+    }
+  ]
+}
